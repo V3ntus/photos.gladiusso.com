@@ -19,6 +19,14 @@ import { draftMode } from 'next/headers'
 import './globals.css'
 import { getServerSideURL } from '@/utilities/getURL'
 
+/* The nav rail (`Header`) and footer live in this layout, so every route's static shell
+   embeds them. The default `revalidate` is `false` (semantically Infinity), which freezes
+   that shell at build time and makes the CMS `revalidateTag`/`revalidatePath` hooks no-ops
+   for anonymous visitors. A finite value here is inherited by every page below this layout
+   (the lowest `revalidate` across layout + page wins for a route), so admin edits become
+   visible on a timer instead of only on the next deploy. */
+export const revalidate = 300
+
 const bodoniModa = Bodoni_Moda({
   weight: '400',
   variable: '--font-bodoni-moda',

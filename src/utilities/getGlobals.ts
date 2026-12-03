@@ -19,8 +19,14 @@ async function getGlobal<T extends Global>(slug: T, depth = 0): Promise<DataFrom
 
 /**
  * Returns a unstable_cache function mapped with the cache tag for the slug
+ *
+ * `revalidate` is required here: omitted, `unstable_cache` means `revalidate: Infinity`
+ * (see the "Caching and Revalidating (Previous Model)" guide), so a globals fragment
+ * rendered once — e.g. with an empty `navItems` — is served forever and the sidebar
+ * never sees later admin edits, even on dynamically rendered routes.
  */
 export const getCachedGlobal = <T extends Global>(slug: T, depth = 0) =>
   unstable_cache(async () => getGlobal<T>(slug, depth), [slug], {
     tags: [`global_${slug}`],
+    revalidate: 300,
   })

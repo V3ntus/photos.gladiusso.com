@@ -8,6 +8,10 @@ import { Search } from '@/search/Component'
 import PageClient from './page.client'
 import { CardPostData } from '@/components/Card'
 
+/* Search is driven by `?q=`, so it must never be served from the ISR/prerender cache —
+   `0` means always render on demand, even with no Request-time APIs. */
+export const revalidate = 0
+
 type Args = {
   searchParams: Promise<{
     q: string
